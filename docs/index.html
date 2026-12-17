@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ijija: read every pull request in the right order</title>
+  <meta name="description" content="ijija is a code review CLI. It turns a pull request into a reading plan: related changes grouped, ordered so each builds on the last, each with a risk tier and the reasons for it. It runs on your machine.">
+  <meta name="theme-color" content="#0F1412">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/bricolage-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <meta property="og:title" content="ijija: read every pull request in the right order">
+  <meta property="og:description" content="A code review CLI that turns a pull request into a reading plan, with a risk tier and reasons for every group.">
+  <meta property="og:image" content="https://zabilal-odoba.github.io/ijija-releases/assets/img/web-dark.jpg">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the content</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="home" href="#top" aria-label="ijija, home">
+      <svg viewBox="0 0 222 150" aria-hidden="true"><g fill="none" stroke="#EEF0EA" stroke-width="18" stroke-linecap="round"><path d="M12 46V100"/><path d="M50 46V112a20 20 0 0 1-20 20"/><path d="M88 46V100"/><path d="M126 46V112a20 20 0 0 1-20 20"/><circle cx="179" cy="73" r="27"/><path d="M206 46V100"/></g><circle class="drop" style="--i:0" cx="12" cy="15" r="11" fill="#8FA89A"/><circle class="drop" style="--i:1" cx="50" cy="15" r="11" fill="#E9C46A"/><circle class="drop" style="--i:2" cx="88" cy="15" r="11" fill="#F08A4B"/><circle class="drop" style="--i:3" cx="126" cy="15" r="11" fill="#E5484D"/></svg>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#plan">Reading plan</a>
+      <a href="#tiers">Risk tiers</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#commands">Commands</a>
+    </nav>
+    <a class="btn" href="#install">Install</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero ink" id="top" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-grid">
+      <h1 id="hero-title" class="rise">Read every PR in the right order</h1>
+      <div class="intro">
+        <p class="lead rise" style="--i:1"><strong>ijija is a code review CLI.</strong> It turns a pull request into a reading plan: related changes grouped, each group building on the last, each with a risk tier and the reasons for it. It runs on your machine.</p>
+        <div class="cmd rise" style="--i:2" data-install>
+          <div class="tabs" role="tablist" aria-label="Your system">
+            <button type="button" role="tab" id="tab-unix" aria-selected="true" aria-controls="cmd-unix">macOS and Linux</button>
+            <button type="button" role="tab" id="tab-win" aria-selected="false" aria-controls="cmd-win" tabindex="-1">Windows</button>
+          </div>
+          <div class="line" role="tabpanel" id="cmd-unix" aria-labelledby="tab-unix">
+            <code>curl -fsSL https://zabilal-odoba.github.io/ijija-releases/install.sh | sh</code>
+            <button type="button" class="copy" data-copy>Copy</button>
+          </div>
+          <div class="line" role="tabpanel" id="cmd-win" aria-labelledby="tab-win" hidden>
+            <code>irm https://zabilal-odoba.github.io/ijija-releases/install.ps1 | iex</code>
+            <button type="button" class="copy" data-copy>Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <figure class="shot rise" style="--i:3">
+      <picture><source media="(max-width: 760px)" srcset="assets/img/web-phone.jpg" width="780" height="1688">
+      <img src="assets/img/web-dark.jpg" width="2880" height="1800" alt="The ijija web view on fzf pull request 4891: five groups in reading order on the left; on the right, group 2, Change LightRenderer in 3 files, MED risk, with the reasons and the first hunk of src/tui/light.go."></picture>
+      <figcaption>The web view, reviewing junegunn/fzf #4891</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="stone" id="plan" aria-labelledby="plan-title">
+  <div class="wrap">
+    <div class="plan-head">
+      <h2 id="plan-title" class="rise">A real pull request, read in order</h2>
+      <p class="lead soft rise" style="--i:1">This is the plan ijija made for a merged fzf pull request: nine files, 21 hunks, five groups. Step through it the way you would review it.</p>
+    </div>
+    <div class="reader" data-reader>
+      <ol class="groups" aria-label="Groups in reading order">
+        <li><button type="button" data-g="0"><span class="dot t-MED" aria-hidden="true"></span><span>Change normalizeRune in algo.go</span><span class="size">+1 −1</span></button></li>
+        <li><button type="button" data-g="1"><span class="dot t-MED" aria-hidden="true"></span><span>Change LightRenderer in 3 files in src/tui</span><span class="size">+164 −17</span></button></li>
+        <li><button type="button" data-g="2"><span class="dot t-LOW" aria-hidden="true"></span><span>Change chars.go, chars_test.go</span><span class="size">+13 −25</span></button></li>
+        <li><button type="button" data-g="3"><span class="dot t-LOW" aria-hidden="true"></span><span>Change tests in runeprefilter_test.go, fastpath_equiv_test.go</span><span class="size">+12 −12</span></button></li>
+        <li><button type="button" data-g="4"><span class="dot t-LOW" aria-hidden="true"></span><span>Change CHANGELOG / 0.74.3 in CHANGELOG.md</span><span class="size">+2 −0</span></button></li>
+      </ol>
+      <div class="pane" data-pane aria-live="polite">
+        <div class="meta"><span class="tier"><span class="dot t-MED" aria-hidden="true"></span>MED risk</span><span>Group 1 of 5 · core · 1 hunk</span></div>
+        <h3>Change normalizeRune in algo.go</h3>
+        <p class="why"><b>Why MED:</b> Wide blast radius: algo.normalizeRune has 10 callers; algo.go changed but algo_test.go did not.</p>
+        <p class="soft">Turn on JavaScript to step through every group and hunk.</p>
+      </div>
+    </div>
+    <p class="source soft">Plan from <a href="https://github.com/junegunn/fzf/pull/4891">junegunn/fzf #4891</a>, “Restore bracketed paste mode instead of forcing it off”, made by ijija with <code>-no-llm</code>: no AI, only the diff and a code index. fzf is MIT licensed.</p>
+  </div>
+</section>
+
+<section class="ink" id="tiers" aria-labelledby="tiers-title">
+  <div class="wrap tiers">
+    <div class="big">
+      <h2 id="tiers-title" class="rise">Four dots, four risk tiers</h2>
+      <p class="lead soft rise" style="--i:1">Every group and every change gets a tier, and the tier always comes with its reasons in plain sentences. No model decides it: the rules read the diff, the code index and your team’s REVIEW.md.</p>
+      <svg viewBox="0 0 222 150" role="img" aria-label="The ijija wordmark: the dots over i, j, i, j are the four tiers, LOW, MED, HIGH and CRITICAL"><g fill="none" stroke="#EEF0EA" stroke-width="18" stroke-linecap="round"><path d="M12 46V100"/><path d="M50 46V112a20 20 0 0 1-20 20"/><path d="M88 46V100"/><path d="M126 46V112a20 20 0 0 1-20 20"/><circle cx="179" cy="73" r="27"/><path d="M206 46V100"/></g><circle cx="12" cy="15" r="11" fill="#8FA89A"/><circle cx="50" cy="15" r="11" fill="#E9C46A"/><circle cx="88" cy="15" r="11" fill="#F08A4B"/><circle cx="126" cy="15" r="11" fill="#E5484D"/></svg>
+    </div>
+    <ul class="tier-list">
+      <li class="rise"><span class="dot t-LOW" aria-hidden="true"></span><h3>LOW</h3><p>Docs-only and test-only groups, small changes with tests beside them. One approval by default.</p><p class="ex">“Docs-only group” · “Test-only group”</p></li>
+      <li class="rise" style="--i:1"><span class="dot t-MED" aria-hidden="true"></span><h3>MED</h3><p>Code many places depend on, changed without its tests. A new dependency. A large group. One approval.</p><p class="ex">“Wide blast radius: tui.LightRenderer has 68 callers”</p></li>
+      <li class="rise" style="--i:2"><span class="dot t-HIGH" aria-hidden="true"></span><h3>HIGH</h3><p>Exported API changed or removed, concurrency changed, error handling removed, build or infrastructure changes, paths your team marks for a human. Two approvals.</p><p class="ex">“Exported API removed: …” · “Concurrency changed: …”</p></li>
+      <li class="rise" style="--i:3"><span class="dot t-CRITICAL" aria-hidden="true"></span><h3>CRITICAL</h3><p>A possible secret committed, a destructive migration, a breaking schema change. Two approvals and a code owner.</p><p class="ex">“Possible secret committed …” · “Destructive migration: …”</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="stone" id="agent" aria-labelledby="agent-title">
+  <div class="wrap agent">
+    <div class="copytext">
+      <h2 id="agent-title" class="rise">Your agent asks. You decide.</h2>
+      <p class="lead rise" style="--i:1">With AI on, each group gets a short note and up to three <em>asks</em>: pointed questions about specific lines. A second pass checks each ask against the code and drops the ones it contradicts.</p>
+      <p class="rise" style="--i:2">Press <kbd>a</kbd> to accept an ask, and it becomes a comment in your review that you can edit. Press <kbd>x</kbd> to dismiss it and say why. Dismiss the same kind of thing often enough and ijija stops raising it in that repository. <kbd>A</kbd> opens a conversation with your agent about any line, which can read the repository but never write to it.</p>
+      <div class="kinds rise" style="--i:3">
+        <div><b>Concern</b><span>Something may be wrong</span></div>
+        <div><b>Question</b><span>The code does not say why</span></div>
+        <div><b>Nit</b><span>Small, and easy to skip</span></div>
+      </div>
+    </div>
+    <div>
+      <h3 class="rise" style="margin-bottom:18px">Which AI, in this order</h3>
+      <ol class="order rise" style="--i:1">
+        <li><b>Claude Code</b><span>your plan, logged in</span></li>
+        <li><b>Codex</b><span>your plan, logged in</span></li>
+        <li><b>Anthropic API</b><span>ANTHROPIC_API_KEY</span></li>
+        <li><b>OpenAI, Gemini, OpenRouter</b><span>their API keys</span></li>
+        <li><b>Your own endpoint</b><span>any OpenAI-compatible URL</span></li>
+        <li><b>Ollama</b><span>on this machine</span></li>
+      </ol>
+      <p class="order-note">ijija runs the agent read-only. Keys are read from your environment and never stored. With none of these, or with <code>-no-llm</code>, everything except the notes and asks still works.</p>
+    </div>
+  </div>
+</section>
+
+<section class="ink" id="views" aria-labelledby="views-title">
+  <div class="wrap">
+    <h2 id="views-title" class="rise">Terminal, browser or phone</h2>
+    <div class="views">
+      <div class="left">
+      <figure class="rise" style="--i:1">
+<pre class="term" aria-label="Terminal output of ijija 4891 -plain"><span class="w">$</span> ijija 4891 -plain
+ijija · PR #4891 "Restore bracketed paste mode instead of forcing it off" · base 715d26f → head 24de5e1
+9 files · +192 −55 · 21 units · 5 groups
+Risk <span class="k">MED</span> (set by group 1)
+  · Code owners touched: @junegunn
+  · Needs 1 approval
+
+ 1  Change normalizeRune in algo.go
+    <span class="k">MED</span> · core · 1 unit · +1 −1
+    Why MED: Wide blast radius: algo.normalizeRune has 10 callers; algo.go changed but algo_test.go did not
+      src/algo/algo.go  @@ -304,7 +304,7 @@  · semantic · algo.normalizeRune
+
+ 2  Change LightRenderer in 3 files in src/tui
+    <span class="k">MED</span> · core · 9 units · +164 −17
+    Why MED: Wide blast radius: tui.LightRenderer has 68 callers; light.go changed but light_test.go did not
+      src/tui/light.go  @@ -24,15 +24,38 @@  · semantic · tui.queryTimeout, tui.offsetRegexp, …
+      src/tui/light.go  @@ -158,6 +181,10 @@  · semantic · tui.LightRenderer
+<span class="w">      …</span></pre>
+        <figcaption>The same plan as text, for scripts and for reading over SSH. The full-screen terminal view uses the same keys as the web view.</figcaption>
+      </figure>
+      <figure class="light rise">
+        <img src="assets/img/web-light.jpg" width="2880" height="1800" loading="lazy" alt="The web view in its light theme: group 1, Change normalizeRune in algo.go, MED risk, with the hunk in src/algo/algo.go.">
+        <figcaption>The web view follows your system’s light or dark theme.</figcaption>
+      </figure>
+      </div>
+      <figure class="phone rise" style="--i:2">
+        <img src="assets/img/web-phone.jpg" width="780" height="1688" loading="lazy" alt="The web view on a phone: group 1, Change normalizeRune in algo.go, with its reasons, the diff, and a bottom bar with Groups, Prev, Read, Discuss, Next and Finish.">
+        <figcaption>On a phone, with <code>-phone</code></figcaption>
+      </figure>
+    </div>
+    <div class="flags">
+      <div class="rise"><code>ijija 771 -web</code><p>The same review in your browser. Marks and answers show in both within half a second.</p></div>
+      <div class="rise" style="--i:1"><code>ijija 771 -phone</code><p>A QR code for your phone, over your own network or your own tunnel. ijija runs no relay.</p></div>
+      <div class="rise" style="--i:2"><code>ijija 771 -json</code><p>The plan as JSON, or <code>-sarif</code> for code scanning, or <code>ijija mcp</code> for coding agents.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="stone" id="languages" aria-labelledby="lang-title">
+  <div class="wrap langs">
+    <div>
+      <h2 id="lang-title" class="rise">Fourteen languages</h2>
+      <p class="lead soft rise" style="--i:1;margin-top:24px">ijija parses each file, so it groups a function with its callers and a type with its uses. It reads ten config and schema formats too, and groups every other file by path.</p>
+    </div>
+    <div>
+      <ul class="cloud rise" aria-label="Languages">
+        <li>Go</li><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Rust</li><li>Java</li><li>Kotlin</li><li>Swift</li><li>C#</li><li>C</li><li>C++</li><li>Ruby</li><li>PHP</li><li>Dart</li>
+      </ul>
+      <ul class="cloud fmt rise" style="--i:1" aria-label="Formats">
+        <li>SQL</li><li>Terraform and HCL</li><li>YAML</li><li>JSON</li><li>TOML</li><li>Dockerfile</li><li>Protocol Buffers</li><li>GraphQL</li><li>Markdown</li><li>reStructuredText</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="ink" id="install" aria-labelledby="install-title">
+  <div class="wrap install-grid">
+    <div>
+      <h2 id="install-title" class="rise">Install</h2>
+      <p class="lead soft rise" style="--i:1;margin-top:24px">One binary for macOS, Linux and Windows, on Intel and ARM. Free during the beta.</p>
+      <ul class="facts rise" style="--i:2">
+        <li><b>Checked.</b> The scripts verify the download against the release’s checksums before installing.</li>
+        <li><b>No sudo.</b> ijija goes in <code>~/.local/bin</code>, or <code>%LOCALAPPDATA%\ijija\bin</code> on Windows.</li>
+        <li><b>Pinned if you like.</b> Set <code>IJIJA_VERSION=0.1.0</code> for a version and <code>IJIJA_INSTALL_DIR</code> for the folder.</li>
+      </ul>
+    </div>
+    <div class="ways">
+      <div class="rise">
+        <h3>macOS and Linux</h3>
+        <div class="line"><code>curl -fsSL https://zabilal-odoba.github.io/ijija-releases/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div>
+      </div>
+      <div class="rise" style="--i:1">
+        <h3>Windows, in PowerShell</h3>
+        <div class="line"><code>irm https://zabilal-odoba.github.io/ijija-releases/install.ps1 | iex</code><button type="button" class="copy" data-copy>Copy</button></div>
+      </div>
+      <div class="rise" style="--i:2">
+        <h3>Or download it</h3>
+        <p>Every release has an archive for each system, <code>checksums.txt</code>, its Sigstore signature and a software bill of materials. <a href="https://github.com/zabilal-odoba/ijija-releases/releases/latest">See the latest release</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="stone" id="start" aria-labelledby="start-title">
+  <div class="wrap start">
+    <div>
+      <h2 id="start-title" class="rise">Get started</h2>
+      <ul class="needs rise" style="--i:1" aria-label="What you need">
+        <li><b>git 2.30 or newer.</b> Local branches, ranges and uncommitted work need nothing else.</li>
+        <li><b>For pull requests:</b> the GitHub CLI or GitLab CLI, logged in, or a Bitbucket token.</li>
+        <li><b>For notes and asks:</b> Claude Code or Codex, logged in, or an API key. Optional.</li>
+      </ul>
+    </div>
+    <ol class="do">
+      <li class="rise"><h3>Install</h3><div class="line"><code>curl -fsSL https://zabilal-odoba.github.io/ijija-releases/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div></li>
+      <li class="rise" style="--i:1"><h3>Check your setup</h3><div class="line"><code>ijija doctor</code><button type="button" class="copy" data-copy>Copy</button></div><p>It says what works, what is missing and how to fix it.</p></li>
+      <li class="rise" style="--i:2"><h3>Review something</h3><div class="line"><code>ijija 771</code><button type="button" class="copy" data-copy>Copy</button></div><p>A pull request number or link, a range like <code>main..feature</code>, or nothing at all for your uncommitted work.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="stone" id="commands" aria-labelledby="commands-title" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="commands-title" class="rise">Commands and keys</h2>
+    <div class="ref">
+      <div class="rise">
+        <h3>What to review</h3>
+        <table class="t">
+          <thead><tr><th scope="col">Command</th><th scope="col">Reviews</th></tr></thead>
+          <tbody>
+            <tr><td><code>ijija</code></td><td>Your uncommitted changes, else this branch’s pull request</td></tr>
+            <tr><td><code>ijija 771</code></td><td>Pull request 771, or paste its link</td></tr>
+            <tr><td><code>ijija main..feature</code></td><td>Any commit range</td></tr>
+            <tr><td><code>ijija -wip</code></td><td>Branch commits plus uncommitted work</td></tr>
+            <tr><td><code>ijija 771 -commits</code></td><td>One plan per commit, in order</td></tr>
+            <tr><td><code>ijija inbox</code></td><td>Pull requests waiting for you, riskiest first</td></tr>
+            <tr><td><code>ijija rules check</code></td><td>Which REVIEW.md rules fire on this change</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="rise" style="--i:1">
+        <h3>While you read</h3>
+        <table class="t">
+          <thead><tr><th scope="col">Key</th><th scope="col">Does</th></tr></thead>
+          <tbody>
+            <tr><td><kbd>j</kbd> <kbd>k</kbd></td><td>Next or previous hunk</td></tr>
+            <tr><td><kbd>J</kbd> <kbd>K</kbd></td><td>Next or previous group</td></tr>
+            <tr><td><kbd>space</kbd></td><td>Mark read</td></tr>
+            <tr><td><kbd>n</kbd> <kbd>N</kbd></td><td>Next or previous open ask</td></tr>
+            <tr><td><kbd>a</kbd> <kbd>x</kbd></td><td>Accept or dismiss an ask</td></tr>
+            <tr><td><kbd>v</kbd> then <kbd>c</kbd></td><td>Select lines, then comment</td></tr>
+            <tr><td><kbd>A</kbd></td><td>Discuss it with your agent</td></tr>
+            <tr><td><kbd>F</kbd></td><td>Finish and post one review</td></tr>
+            <tr><td><kbd>q</kbd></td><td>Quit; run it again to pick up where you were</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ink" id="privacy" aria-labelledby="privacy-title">
+  <div class="wrap">
+    <div class="priv-head">
+      <h2 id="privacy-title" class="rise">What leaves your machine</h2>
+      <p class="lead soft rise" style="--i:1">ijija has no servers. This is every place its code sends anything, and a test fails the build if the code names one that is not on the list. <code>ijija doctor --privacy</code> shows which are on for you.</p>
+    </div>
+    <ul class="dest">
+      <li class="rise"><h3>Your forge</h3><span class="host">api.github.com · gitlab.com · api.bitbucket.org</span><p>Only for pull requests, through your own <code>gh</code> or <code>glab</code> login: fetch, details, CI status, and <b>the review you finish</b>. Nothing is posted until you confirm.</p></li>
+      <li class="rise" style="--i:1"><h3>Your AI provider</h3><span class="host">your agent CLI, or the API you set</span><p>The diff of the group in question, nearby code and your question. <b>Secret-looking files are never sent.</b> Off with <code>-no-llm</code>.</p></li>
+      <li class="rise" style="--i:2"><h3>Update check</h3><span class="host">api.github.com</span><p>Once a day, the latest version number. <b>Nothing about you or your code.</b> Off with <code>IJIJA_NO_UPDATE_CHECK=1</code>.</p></li>
+      <li class="rise" style="--i:3"><h3>Usage events</h3><span class="host">only if you say yes</span><p>Off unless you agree when asked. <b>Never code, names, comments, prompts or answers.</b> <code>DO_NOT_TRACK=1</code> is respected.</p></li>
+      <li class="rise local" style="--i:4"><h3>The web view</h3><span class="host">127.0.0.1</span><p>Serves this machine only, behind a one-time token, unless you choose a network address.</p></li>
+      <li class="rise local" style="--i:5"><h3>Your review state</h3><span class="host">.git/ijija/ in your repository</span><p>Marks, comments, asks and drafts stay with the repository. <b>Your branch and files are never touched.</b></p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="stone" id="teams" aria-labelledby="teams-title">
+  <div class="wrap teams">
+    <div class="copytext">
+      <h2 id="teams-title" class="rise">Your team’s review rules</h2>
+      <p class="lead rise" style="--i:1">A <code>REVIEW.md</code> says which paths always need a careful human, which are always low risk, what to flag and what the AI should look for.</p>
+      <p class="rise" style="--i:2">ijija reads it from the base commit, so a pull request cannot change the rules it is reviewed by. In CI, <code>ijija &lt;PR&gt; -no-llm -json</code> writes the tier and reasons to the job summary with no API key, and your workflow can label risky pull requests.</p>
+    </div>
+<pre class="code rise" style="--i:1" aria-label="An example REVIEW.md"><span class="c">---</span>
+<span class="k">version</span>: 1
+<span class="k">always_human</span>:
+  - <span class="k">path</span>: <span class="s">"payments/**"</span>
+    <span class="k">reason</span>: <span class="s">"Money movement"</span>
+<span class="k">tier_caps</span>:
+  - <span class="k">path</span>: <span class="s">"docs/**"</span>
+    <span class="k">max</span>: LOW
+<span class="k">signals</span>:
+  - <span class="k">id</span>: no-console
+    <span class="k">pattern</span>: <span class="s">'console\.log\('</span>
+    <span class="k">paths</span>: [<span class="s">"src/**"</span>]
+    <span class="k">message</span>: <span class="s">"Debug logging left in"</span>
+    <span class="k">ask</span>: nit
+<span class="k">approvals</span>: { LOW: 1, MED: 1, HIGH: 2, CRITICAL: 3 }
+<span class="k">require_sections</span>: [<span class="s">"How to test"</span>]
+<span class="c">---</span>
+# How we review
+
+Every endpoint needs an auth check.</pre>
+  </div>
+</section>
+
+</main>
+
+<footer class="ink" aria-labelledby="footer-title">
+  <div class="wrap">
+    <h2 id="footer-title" class="skip">ijija</h2>
+    <svg class="name" viewBox="0 0 222 150" aria-hidden="true"><g fill="none" stroke="#EEF0EA" stroke-width="18" stroke-linecap="round"><path d="M12 46V100"/><path d="M50 46V112a20 20 0 0 1-20 20"/><path d="M88 46V100"/><path d="M126 46V112a20 20 0 0 1-20 20"/><circle cx="179" cy="73" r="27"/><path d="M206 46V100"/></g><circle cx="12" cy="15" r="11" fill="#8FA89A"/><circle cx="50" cy="15" r="11" fill="#E9C46A"/><circle cx="88" cy="15" r="11" fill="#F08A4B"/><circle cx="126" cy="15" r="11" fill="#E5484D"/></svg>
+    <div class="end">
+      <span>Review code changes in the order they make sense.</span>
+      <nav aria-label="More">
+        <a href="https://github.com/zabilal-odoba/ijija-releases/releases">Releases</a>
+        <a href="https://github.com/zabilal-odoba/ijija-releases/blob/main/TERMS.md">Beta terms</a>
+        <a href="https://github.com/zabilal-odoba/ijija-releases/blob/main/PRIVACY.md">Privacy</a>
+        <a href="https://github.com/zabilal-odoba/ijija-releases/issues">Report a problem</a>
+      </nav>
+      <span class="right">Proprietary software, free during the beta. Set in Bricolage Grotesque.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>

@@ -46,11 +46,11 @@
             <button type="button" role="tab" id="tab-win" aria-selected="false" aria-controls="cmd-win" tabindex="-1">Windows</button>
           </div>
           <div class="line" role="tabpanel" id="cmd-unix" aria-labelledby="tab-unix">
-            <code>curl -fsSL https://zabilal-odoba.github.io/ijija-releases/install.sh | sh</code>
+            <code tabindex="0">curl -fsSL https://zabilal-odoba.github.io/ijija-releases/install.sh | sh</code>
             <button type="button" class="copy" data-copy>Copy</button>
           </div>
           <div class="line" role="tabpanel" id="cmd-win" aria-labelledby="tab-win" hidden>
-            <code>irm https://zabilal-odoba.github.io/ijija-releases/install.ps1 | iex</code>
+            <code tabindex="0">irm https://zabilal-odoba.github.io/ijija-releases/install.ps1 | iex</code>
             <button type="button" class="copy" data-copy>Copy</button>
           </div>
         </div>
@@ -138,7 +138,7 @@
     <div class="views">
       <div class="left">
       <figure class="rise" style="--i:1">
-<pre class="term" aria-label="Terminal output of ijija 4891 -plain"><span class="w">$</span> ijija 4891 -plain
+<pre class="term" tabindex="0" aria-label="Terminal output of ijija 4891 -plain"><span class="w">$</span> ijija 4891 -plain
 ijija · PR #4891 "Restore bracketed paste mode instead of forcing it off" · base 715d26f → head 24de5e1
 9 files · +192 −55 · 21 units · 5 groups
 Risk <span class="k">MED</span> (set by group 1)
@@ -207,15 +207,15 @@ Risk <span class="k">MED</span> (set by group 1)
     <div class="ways">
       <div class="rise">
         <h3>macOS and Linux</h3>
-        <div class="line"><code>curl -fsSL https://zabilal-odoba.github.io/ijija-releases/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div>
+        <div class="line"><code tabindex="0">curl -fsSL https://zabilal-odoba.github.io/ijija-releases/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div>
       </div>
       <div class="rise" style="--i:1">
         <h3>Windows, in PowerShell</h3>
-        <div class="line"><code>irm https://zabilal-odoba.github.io/ijija-releases/install.ps1 | iex</code><button type="button" class="copy" data-copy>Copy</button></div>
+        <div class="line"><code tabindex="0">irm https://zabilal-odoba.github.io/ijija-releases/install.ps1 | iex</code><button type="button" class="copy" data-copy>Copy</button></div>
       </div>
       <div class="rise" style="--i:2">
         <h3>Or download it</h3>
-        <p>Every release has an archive for each system, <code>checksums.txt</code>, its Sigstore signature and a software bill of materials. <a href="https://github.com/zabilal-odoba/ijija-releases/releases/latest">See the latest release</a>.</p>
+        <p>Every release has an archive for each system and <code>checksums.txt</code>, which the install scripts check against. <a href="https://github.com/zabilal-odoba/ijija-releases/releases/latest">See the latest release</a>.</p>
       </div>
     </div>
   </div>
@@ -232,9 +232,9 @@ Risk <span class="k">MED</span> (set by group 1)
       </ul>
     </div>
     <ol class="do">
-      <li class="rise"><h3>Install</h3><div class="line"><code>curl -fsSL https://zabilal-odoba.github.io/ijija-releases/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div></li>
-      <li class="rise" style="--i:1"><h3>Check your setup</h3><div class="line"><code>ijija doctor</code><button type="button" class="copy" data-copy>Copy</button></div><p>It says what works, what is missing and how to fix it.</p></li>
-      <li class="rise" style="--i:2"><h3>Review something</h3><div class="line"><code>ijija 771</code><button type="button" class="copy" data-copy>Copy</button></div><p>A pull request number or link, a range like <code>main..feature</code>, or nothing at all for your uncommitted work.</p></li>
+      <li class="rise"><h3>Install</h3><div class="line"><code tabindex="0">curl -fsSL https://zabilal-odoba.github.io/ijija-releases/install.sh | sh</code><button type="button" class="copy" data-copy>Copy</button></div></li>
+      <li class="rise" style="--i:1"><h3>Check your setup</h3><div class="line"><code tabindex="0">ijija doctor</code><button type="button" class="copy" data-copy>Copy</button></div><p>It says what works, what is missing and how to fix it.</p></li>
+      <li class="rise" style="--i:2"><h3>Review something</h3><div class="line"><code tabindex="0">ijija 771</code><button type="button" class="copy" data-copy>Copy</button></div><p>A pull request number or link, a range like <code>main..feature</code>, or nothing at all for your uncommitted work.</p></li>
     </ol>
   </div>
 </section>
@@ -303,7 +303,7 @@ Risk <span class="k">MED</span> (set by group 1)
       <p class="lead rise" style="--i:1">A <code>REVIEW.md</code> says which paths always need a careful human, which are always low risk, what to flag and what the AI should look for.</p>
       <p class="rise" style="--i:2">ijija reads it from the base commit, so a pull request cannot change the rules it is reviewed by. In CI, <code>ijija &lt;PR&gt; -no-llm -json</code> writes the tier and reasons to the job summary with no API key, and your workflow can label risky pull requests.</p>
     </div>
-<pre class="code rise" style="--i:1" aria-label="An example REVIEW.md"><span class="c">---</span>
+<pre tabindex="0" class="code rise" style="--i:1" aria-label="An example REVIEW.md"><span class="c">---</span>
 <span class="k">version</span>: 1
 <span class="k">always_human</span>:
   - <span class="k">path</span>: <span class="s">"payments/**"</span>

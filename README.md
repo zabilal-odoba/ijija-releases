@@ -22,13 +22,10 @@ irm https://zabilal-odoba.github.io/ijija-releases/install.ps1 | iex
 
 The scripts download the archive for your system from the [latest release](https://github.com/zabilal-odoba/ijija-releases/releases/latest), check it against the release's `checksums.txt`, and install `ijija` without sudo or admin rights. Set `IJIJA_VERSION=0.1.0` to pin a version and `IJIJA_INSTALL_DIR` to choose the folder.
 
-To check a download by hand, verify the checksums file's Sigstore signature and then the archive:
+To check a download by hand:
 
 ```sh
-cosign verify-blob checksums.txt --signature checksums.txt.sig --certificate checksums.txt.pem \
-  --certificate-identity-regexp '^https://github.com/zabilal-odoba/ijija/' \
-  --certificate-oidc-issuer https://token.actions.githubusercontent.com
-sha256sum --ignore-missing -c checksums.txt
+sha256sum --ignore-missing -c checksums.txt    # or: shasum -a 256 --ignore-missing -c checksums.txt
 ```
 
 Then run `ijija doctor` to check your setup.

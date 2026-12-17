@@ -123,6 +123,7 @@
 
     const x = grp.units[u]
     const pre = el('pre', 'hunk')
+    pre.tabIndex = 0
     pre.setAttribute('aria-label', `${x.path}, ${x.head}`)
     pre.append(el('span', 'h', `${x.path}  ${x.head}  · ${x.tag}`))
     for (const l of x.lines) pre.append(el('span', l[0] === '+' ? 'a' : l[0] === '-' ? 'd' : '', l || ' '))
